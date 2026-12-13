@@ -3,14 +3,17 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>J’s Spa and Wellness Centre</title>
+  <meta name="theme-color" content="#123f38">
+  <title>J’s Spa | Wellness & Relaxation</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="style.css">
 </head>
 <body>
-
 <header class="nav">
-  <a href="#home" class="brand">🌿 J’s Spa</a>
-  <nav>
+  <a href="#home" class="brand"><span class="brand-mark">✦</span><span>J’s <em>Spa</em></span></a>
+  <nav aria-label="Main navigation">
     <a href="#therapies">Therapies</a>
     <a href="#therapists">Therapists</a>
     <a href="#book" class="auth-only hidden">Book</a>
@@ -24,121 +27,95 @@
 </header>
 
 <section id="home" class="hero">
-  <div class="hero-text">
-    <p class="eyebrow">J’S SPA AND WELLNESS CENTRE</p>
-    <h1>Relax. Rejuvenate.<br>Book in seconds.</h1>
-    <p class="lead">Choose your therapy, pick a time that suits you and let our therapists take care of the rest.</p>
-    <a href="#therapies" class="btn btn-primary">View Therapies</a>
-    <button id="heroBook" class="btn btn-ghost">Book Appointment</button>
+  <div class="hero-copy">
+    <p class="eyebrow"><span></span> J’S SPA AND WELLNESS CENTRE</p>
+    <h1>Find your calm.<br><i>Restore your</i> balance.</h1>
+    <p class="lead">Step away from the everyday and make space for yourself. Discover thoughtful therapies delivered by our dedicated wellness specialists.</p>
+    <div class="hero-actions">
+      <a href="#therapies" class="btn btn-primary">Explore therapies <span>↗</span></a>
+      <button id="heroBook" class="btn btn-outline">Book an appointment</button>
+    </div>
+    <div class="hero-notes"><span>✧ Personalised care</span><span>✧ Professional therapists</span></div>
   </div>
+  <div class="hero-art">
+    <div class="hero-photo">
+      <div class="photo-caption"><small>YOUR TIME. YOUR WELLNESS.</small><strong>Pause. Breathe. Begin again.</strong></div>
+    </div>
+    <div class="floating-note"><span class="note-icon">✿</span><span><b>A little time for you</b><small>Your wellness journey starts here.</small></span></div>
+    <div class="hero-orbit"></div>
+  </div>
+  <a class="scroll-cue" href="#therapies">SCROLL TO EXPLORE <span>↓</span></a>
 </section>
 
 <main>
+  <section class="intro-strip">
+    <div><span class="strip-number">01</span><span>Thoughtful treatments</span></div>
+    <div><span class="strip-number">02</span><span>Experienced specialists</span></div>
+    <div><span class="strip-number">03</span><span>Time made for you</span></div>
+  </section>
+
   <section id="therapies" class="section">
-    <h2>Our Therapies</h2>
-    <p class="sub">Every session is performed by a trained specialist.</p>
-    <div id="therapyGrid" class="grid"><p class="muted">Loading therapies…</p></div>
+    <div class="section-heading">
+      <div><p class="eyebrow dark-eyebrow">A MOMENT TO RECONNECT</p><h2>Our <i>therapies</i></h2><p class="sub">Choose the experience that feels right for you.</p></div>
+      <span class="section-side-note">WELLNESS, AT YOUR PACE</span>
+    </div>
+    <div id="therapyGrid" class="grid therapy-grid"><p class="muted">Loading therapies…</p></div>
   </section>
 
-  <section id="therapists" class="section alt">
-    <h2>Our Therapists</h2>
-    <p class="sub">Meet the team behind your relaxation.</p>
-    <div id="therapistGrid" class="grid small"><p class="muted">Loading therapists…</p></div>
+  <section id="therapists" class="section therapists-section">
+    <div class="section-heading">
+      <div><p class="eyebrow dark-eyebrow">CARE IN EVERY DETAIL</p><h2>Meet our <i>therapists</i></h2><p class="sub">The people who make your time with us special.</p></div>
+      <span class="section-side-note">HERE FOR YOUR WELLBEING</span>
+    </div>
+    <div id="therapistGrid" class="grid therapist-grid"><p class="muted">Loading therapists…</p></div>
   </section>
 
-  <section id="book" class="section auth-only hidden">
-    <h2>Book an Appointment</h2>
-    <p class="sub">The spa is closed on Sundays. Bookings are open for this month and next month.</p>
-    <div class="card booking-card">
-      <div class="step">
-        <label>1. Choose a therapy</label>
-        <select id="therapySelect"></select>
-        <p id="therapyInfo" class="muted"></p>
-      </div>
-      <div class="step">
-        <label>2. Choose a date</label>
-        <input type="date" id="dateInput">
-        <button id="btnSlots" class="btn btn-primary">Show available slots</button>
-      </div>
-      <div class="step">
-        <label>3. Pick a time slot</label>
-        <div id="slotGrid" class="slots"><p class="muted">Select a date to see the slots.</p></div>
-      </div>
-      <div class="confirm">
-        <p id="selection" class="muted">No slot selected.</p>
-        <button id="btnBook" class="btn btn-primary" disabled>Confirm Booking</button>
+  <section class="quote-band">
+    <span class="quote-mark">“</span>
+    <p>Taking time to care for yourself is never a luxury.<br><i>It is part of living well.</i></p>
+    <span class="quote-rule"></span>
+  </section>
+
+  <section id="book" class="section booking-section auth-only hidden">
+    <div class="section-heading">
+      <div><p class="eyebrow dark-eyebrow">MAKE TIME FOR YOURSELF</p><h2>Book your <i>escape</i></h2><p class="sub">A few simple steps to your next moment of calm.</p></div>
+      <span class="section-side-note">SUNDAY CLOSED · THIS MONTH & NEXT MONTH</span>
+    </div>
+    <div class="booking-layout">
+      <div class="booking-aside"><span class="aside-symbol">✦</span><h3>Your next<br><i>moment of calm.</i></h3><p>Select a therapy, choose a date and pick an available time. We’ll take care of the rest.</p><div class="aside-detail"><span>01</span> Choose your treatment</div><div class="aside-detail"><span>02</span> Find your preferred date</div><div class="aside-detail"><span>03</span> Confirm your session</div></div>
+      <div class="card booking-card">
+        <div class="step"><div class="step-heading"><span>01</span><label for="therapySelect">Choose a therapy</label></div><select id="therapySelect"></select><p id="therapyInfo" class="muted"></p></div>
+        <div class="step"><div class="step-heading"><span>02</span><label for="dateInput">Choose a date</label></div><input type="date" id="dateInput"><button id="btnSlots" class="btn btn-primary slot-search">Find available times <span>→</span></button></div>
+        <div class="step"><div class="step-heading"><span>03</span><label>Pick a time slot</label></div><div id="slotGrid" class="slots"><p class="muted">Select a date to see available times.</p></div></div>
+        <div class="confirm"><p id="selection" class="muted">No slot selected.</p><button id="btnBook" class="btn btn-primary" disabled>Confirm booking <span>→</span></button></div>
       </div>
     </div>
   </section>
 
-  <section id="bookings" class="section alt auth-only hidden">
-    <h2>My Bookings</h2>
-    <div class="card table-wrap">
-      <table>
-        <thead>
-          <tr><th>ID</th><th>Therapy</th><th>Therapist</th><th>Date</th><th>Time</th><th>Price</th><th>Status</th><th></th></tr>
-        </thead>
-        <tbody id="bookingRows"><tr><td colspan="8" class="muted">No bookings yet.</td></tr></tbody>
-      </table>
-    </div>
+  <section id="bookings" class="section bookings-section alt auth-only hidden">
+    <div class="section-heading"><div><p class="eyebrow dark-eyebrow">YOUR WELLNESS JOURNEY</p><h2>My <i>bookings</i></h2><p class="sub">Keep track of your upcoming and previous sessions.</p></div><span class="section-side-note">YOUR APPOINTMENTS</span></div>
+    <div class="card table-wrap"><table><thead><tr><th>ID</th><th>Therapy</th><th>Therapist</th><th>Date</th><th>Time</th><th>Price</th><th>Status</th><th>Action</th></tr></thead><tbody id="bookingRows"><tr><td colspan="8" class="muted">No bookings yet.</td></tr></tbody></table></div>
   </section>
 </main>
 
-<footer class="footer">© J’s Spa and Wellness Centre · OOPS Mini Project</footer>
+<footer class="footer">
+  <div class="footer-main"><a href="#home" class="brand footer-brand"><span class="brand-mark">✦</span><span>J’s <em>Spa</em></span></a><p>Make room for rest. Make time for you.</p><a href="#home" class="back-top">BACK TO TOP ↑</a></div>
+  <div class="footer-bottom"><span>© J’s Spa and Wellness Centre</span><span>OOPS Mini Project</span><span>Relax · Restore · Renew</span></div>
+</footer>
 
-<!-- Login / Register -->
 <div id="modal" class="modal hidden">
   <div class="modal-box">
     <button id="modalClose" class="close" aria-label="Close">×</button>
-    <div class="tabs">
-      <button id="tabLogin" class="tab active">Login</button>
-      <button id="tabRegister" class="tab">Register</button>
-    </div>
-
-    <form id="loginForm" autocomplete="on">
-      <label>Email</label>
-      <input type="email" id="loginEmail" required>
-      <label>Password</label>
-      <input type="password" id="loginPassword" required>
-      <p id="loginMsg" class="form-msg"></p>
-      <button type="submit" class="btn btn-primary full">Login</button>
-    </form>
-
-    <form id="registerForm" class="hidden" autocomplete="off">
-      <label>Name</label>
-      <input type="text" id="regName" required>
-      <label>Phone (10 digits)</label>
-      <input type="text" id="regPhone" inputmode="numeric" maxlength="10" required>
-      <label>Email</label>
-      <input type="email" id="regEmail" required>
-      <label>Password (min 6 characters)</label>
-      <input type="password" id="regPassword" minlength="6" required>
-      <label>Gender</label>
-      <select id="regGender" required>
-        <option value="">Select</option>
-        <option>Male</option>
-        <option>Female</option>
-        <option>Other</option>
-      </select>
-      <p id="registerMsg" class="form-msg"></p>
-      <button type="submit" class="btn btn-primary full">Create account</button>
-    </form>
+    <p class="eyebrow dark-eyebrow">WELCOME TO J’S SPA</p><h2 class="modal-title">Your calm <i>starts here.</i></h2>
+    <div class="tabs"><button id="tabLogin" class="tab active">Login</button><button id="tabRegister" class="tab">Create account</button></div>
+    <form id="loginForm" autocomplete="on"><label for="loginEmail">Email address</label><input type="email" id="loginEmail" placeholder="you@example.com" required><label for="loginPassword">Password</label><input type="password" id="loginPassword" placeholder="Enter your password" required><p id="loginMsg" class="form-msg"></p><button type="submit" class="btn btn-primary full">Login to your account <span>→</span></button></form>
+    <form id="registerForm" class="hidden" autocomplete="off"><label for="regName">Full name</label><input type="text" id="regName" placeholder="Your name" required><label for="regPhone">Phone (10 digits)</label><input type="text" id="regPhone" inputmode="numeric" maxlength="10" placeholder="10-digit phone number" required><label for="regEmail">Email address</label><input type="email" id="regEmail" placeholder="you@example.com" required><label for="regPassword">Password (min 6 characters)</label><input type="password" id="regPassword" minlength="6" placeholder="Create a password" required><label for="regGender">Gender</label><select id="regGender" required><option value="">Select</option><option>Male</option><option>Female</option><option>Other</option></select><p id="registerMsg" class="form-msg"></p><button type="submit" class="btn btn-primary full">Create my account <span>→</span></button></form>
   </div>
 </div>
 
 <div id="toast" class="toast hidden"></div>
-
-
-<div id="cancelModal" class="modal">
-  <div class="modal-content">
-    <h2>Cancel Booking?</h2>
-    <p>Are you sure you want to cancel this appointment?</p>
-
-    <div class="modal-actions">
-      <button id="keepBooking" type="button">Keep Booking</button>
-      <button id="confirmCancel" type="button">Yes, Cancel</button>
-    </div>
-  </div>
+<div id="cancelModal" class="modal cancel-modal">
+  <div class="modal-content"><span class="cancel-icon">?</span><h2>Cancel this booking?</h2><p>Are you sure you want to cancel this appointment? This action cannot be undone.</p><div class="modal-actions"><button id="keepBooking" type="button" class="btn btn-soft">Keep booking</button><button id="confirmCancel" type="button" class="btn btn-cancel">Yes, cancel</button></div></div>
 </div>
 <script src="app.js"></script>
 </body>

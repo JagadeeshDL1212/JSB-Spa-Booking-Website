@@ -54,13 +54,14 @@ async function checkSession() {
 async function loadTherapies() {
   try {
     therapies = await api('/api/therapies');
-    $('therapyGrid').innerHTML = therapies.length ? therapies.map(t => `
-      <div class="card therapy">
+    $('therapyGrid').innerHTML = therapies.length ? therapies.map((t, i) => `
+      <article class="card therapy">
+        <div class="therapy-number">0${i + 1}</div>
         <h3>${esc(t.name)}</h3>
         <p>${esc(t.description)}</p>
         <div class="meta"><span class="chip">${esc(t.duration)} minutes</span><span class="price">${money(t.price)}</span></div>
-        <div class="meta"><span></span><button class="btn btn-primary" data-book="${esc(t.therapyId)}">Book now</button></div>
-      </div>`).join('') : '<p class="muted">No therapies available.</p>';
+        <button class="btn btn-primary" data-book="${esc(t.therapyId)}">Book this therapy <span>→</span></button>
+      </article>`).join('') : '<p class="muted">No therapies available.</p>';
     $('therapySelect').innerHTML = therapies.map(t =>
       `<option value="${esc(t.therapyId)}">${esc(t.name)} – ${esc(t.duration)} min – ${money(t.price)}</option>`).join('');
     showTherapyInfo();
@@ -72,11 +73,12 @@ async function loadTherapists() {
   try {
     const list = await api('/api/therapists');
     $('therapistGrid').innerHTML = list.length ? list.map(t => `
-      <div class="card therapist">
-        <div class="avatar">${esc((t.name || '?').charAt(0))}</div>
+      <article class="card therapist">
+        <div class="avatar">${esc((t.name || '?').charAt(0).toUpperCase())}</div>
         <h3>${esc(t.name)}</h3>
         <span class="chip">${esc(t.specialization)}</span>
-      </div>`).join('') : '<p class="muted">No therapists available.</p>';
+        <p class="therapist-note">Dedicated care, focused on your comfort.</p>
+      </article>`).join('') : '<p class="muted">No therapists available.</p>';
   } catch (e) {
     $('therapistGrid').innerHTML = '<p class="muted">Could not load therapists.</p>';
   }
@@ -105,7 +107,6 @@ function setMsg(id, text, ok) {
   el.textContent = text;
   el.className = 'form-msg ' + (ok ? 'ok' : 'err');
 }
-
 async function doLogin(ev) {
   ev.preventDefault();
   try {
@@ -200,42 +201,26 @@ async function loadBookings() {
     const list = await api('/api/bookings');
     $('bookingRows').innerHTML = list.length ? list.map(b => `
       <tr>
-        <td>${esc(b.bookingId)}</td><td>${esc(b.therapyName)}</td><td>${esc(b.therapistName)}</td>
+        <td>#${esc(b.bookingId)}</td><td>${esc(b.therapyName)}</td><td>${esc(b.therapistName)}</td>
         <td>${esc(b.slotDate)}</td><td>${esc(b.startTime)} – ${esc(b.endTime)}</td>
         <td>${money(b.price)}</td>
         <td><span class="badge ${esc(b.status)}">${esc(b.status)}</span></td>
-        <td>${b.status === 'CONFIRMED' ? `<button class="btn btn-danger" data-cancel="${esc(b.bookingId)}">Cancel</button>` : ''}</td>
+        <td>${b.status === 'CONFIRMED' ? `<button class="btn btn-danger" data-cancel="${esc(b.bookingId)}">Cancel</button>` : '—'}</td>
       </tr>`).join('') : '<tr><td colspan="8" class="muted">No bookings yet.</td></tr>';
   } catch (e) { /* not logged in */ }
 }
 let bookingToCancel = null;
-
-function cancelBooking(id) {
-  bookingToCancel = id;
-  $('cancelModal').style.display = 'flex';
-}
-
-function closeCancelModal() {
-  $('cancelModal').style.display = 'none';
-  bookingToCancel = null;
-}
-
+function cancelBooking(id) { bookingToCancel = id; $('cancelModal').style.display = 'flex'; }
+function closeCancelModal() { $('cancelModal').style.display = 'none'; bookingToCancel = null; }
 async function confirmCancelBooking() {
   if (!bookingToCancel) return;
-
   const id = bookingToCancel;
   closeCancelModal();
-
   try {
-    const res = await api(
-      '/api/bookings/' + encodeURIComponent(id) + '/cancel',
-      { method: 'POST' }
-    );
+    const res = await api('/api/bookings/' + encodeURIComponent(id) + '/cancel', { method: 'POST' });
     toast(res.message);
     await loadBookings();
-  } catch (e) {
-    toast(e.message, true);
-  }
+  } catch (e) { toast(e.message, true); }
 }
 
 /* ---------- events ---------- */
@@ -266,6 +251,7 @@ $('btnBook').addEventListener('click', confirmBooking);
 $('dateInput').addEventListener('change', () => { selectedSlot = null; updateSelection(); });
 $('keepBooking').addEventListener('click', closeCancelModal);
 $('confirmCancel').addEventListener('click', confirmCancelBooking);
+$('cancelModal').addEventListener('click', ev => { if (ev.target === $('cancelModal')) closeCancelModal(); });
 dateLimits();
 loadTherapies();
 loadTherapists();
