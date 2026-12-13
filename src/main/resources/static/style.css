@@ -1,0 +1,162 @@
+:root{
+  --teal:#1f6f6b; --teal-dark:#0f4c49; --teal-soft:#e6f2f1; --sand:#f7f4ee;
+  --text:#1d2b2a; --muted:#6b7b7a; --line:#d8e4e3; --danger:#c0392b; --ok:#2e8b57; --warn:#c77d12;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;font-family:"Segoe UI",Roboto,Arial,sans-serif;color:var(--text);background:#fff;line-height:1.5}
+.hidden{display:none !important}
+a{color:inherit;text-decoration:none}
+
+/* nav */
+.nav{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:24px;padding:12px 32px;
+  background:rgba(15,76,73,.96);color:#fff;backdrop-filter:blur(6px)}
+.brand{font-weight:700;font-size:1.25rem;letter-spacing:.3px}
+.nav nav{display:flex;gap:20px;flex:1}
+.nav nav a{opacity:.85;font-size:.95rem}
+.nav nav a:hover{opacity:1}
+.nav-actions{display:flex;align-items:center;gap:12px}
+.hello{font-size:.9rem;opacity:.9}
+
+/* buttons */
+.btn{border:0;border-radius:999px;padding:10px 22px;font-size:.95rem;font-weight:600;cursor:pointer;transition:.15s}
+.btn:disabled{opacity:.5;cursor:not-allowed}
+.btn-primary{background:var(--teal);color:#fff}
+.btn-primary:hover:not(:disabled){background:var(--teal-dark)}
+.btn-light{background:#fff;color:var(--teal-dark)}
+.btn-ghost{background:transparent;color:#fff;border:2px solid rgba(255,255,255,.7);margin-left:10px}
+.btn-ghost:hover{background:rgba(255,255,255,.12)}
+.btn-danger{background:#fff;color:var(--danger);border:1px solid var(--danger);padding:6px 14px;font-size:.85rem}
+.btn-danger:hover{background:var(--danger);color:#fff}
+.full{width:100%;margin-top:6px}
+
+/* hero */
+.hero{min-height:72vh;display:flex;align-items:center;padding:60px 8vw;color:#fff;
+  background:radial-gradient(circle at 85% 20%,rgba(255,255,255,.12) 0,transparent 38%),
+             radial-gradient(circle at 10% 90%,rgba(255,255,255,.08) 0,transparent 40%),
+             linear-gradient(135deg,#0f4c49,#1f6f6b 60%,#3b9a93)}
+.hero h1{font-size:clamp(2.2rem,5vw,3.8rem);line-height:1.12;margin:10px 0 18px}
+.eyebrow{letter-spacing:3px;font-size:.8rem;opacity:.85;margin:0}
+.lead{max-width:520px;font-size:1.1rem;opacity:.92;margin-bottom:28px}
+
+/* sections */
+.section{padding:64px 8vw;scroll-margin-top:60px}
+.section.alt{background:var(--sand)}
+.section h2{margin:0;font-size:1.9rem;color:var(--teal-dark)}
+.sub{color:var(--muted);margin:6px 0 28px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:20px}
+.grid.small{grid-template-columns:repeat(auto-fill,minmax(210px,1fr))}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px;box-shadow:0 4px 14px rgba(15,76,73,.06)}
+.therapy h3,.therapist h3{margin:0 0 6px;color:var(--teal-dark)}
+.therapy p{color:var(--muted);font-size:.93rem;min-height:44px;margin:0 0 12px}
+.meta{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.price{font-weight:700;font-size:1.15rem;color:var(--teal)}
+.chip{display:inline-block;background:var(--teal-soft);color:var(--teal-dark);border-radius:999px;padding:3px 12px;font-size:.8rem}
+.avatar{width:52px;height:52px;border-radius:50%;background:var(--teal-soft);color:var(--teal-dark);
+  display:flex;align-items:center;justify-content:center;font-weight:700;font-size:1.2rem;margin-bottom:10px}
+.muted{color:var(--muted)}
+
+/* booking */
+.booking-card{max-width:760px}
+.step{margin-bottom:22px}
+.step>label{display:block;font-weight:600;margin-bottom:8px;color:var(--teal-dark)}
+select,input[type=date],input[type=text],input[type=email],input[type=password]{
+  width:100%;padding:10px 12px;border:1px solid var(--line);border-radius:10px;font-size:1rem;background:#fff}
+.step input[type=date]{width:auto;margin-right:10px}
+select:focus,input:focus{outline:2px solid var(--teal);outline-offset:0}
+.slots{display:flex;flex-wrap:wrap;gap:10px}
+.slot{border:1.5px solid var(--line);background:#fff;border-radius:12px;padding:10px 14px;cursor:pointer;text-align:left;font:inherit}
+.slot b{display:block}
+.slot small{color:var(--muted)}
+.slot:hover{border-color:var(--teal)}
+.slot.selected{border-color:var(--teal);background:var(--teal-soft)}
+.confirm{display:flex;justify-content:space-between;align-items:center;gap:16px;border-top:1px solid var(--line);padding-top:18px}
+
+/* table */
+.table-wrap{padding:0;overflow-x:auto}
+table{width:100%;border-collapse:collapse;min-width:720px}
+th,td{padding:12px 14px;text-align:left;border-bottom:1px solid var(--line);font-size:.93rem}
+th{background:var(--teal-soft);color:var(--teal-dark)}
+tr:last-child td{border-bottom:0}
+.badge{padding:3px 12px;border-radius:999px;font-size:.78rem;font-weight:700}
+.badge.CONFIRMED{background:#e3f4ea;color:var(--ok)}
+.badge.CANCELLED{background:#fbe6e3;color:var(--danger)}
+.badge.COMPLETED{background:#e8eefb;color:#2c5aa0}
+
+/* modal */
+.modal{position:fixed;inset:0;background:rgba(10,30,29,.55);z-index:50;display:flex;align-items:center;justify-content:center;padding:16px}
+.modal-box{position:relative;background:#fff;border-radius:18px;padding:26px;width:100%;max-width:400px;max-height:92vh;overflow:auto}
+.close{position:absolute;right:14px;top:10px;border:0;background:none;font-size:1.8rem;cursor:pointer;color:var(--muted)}
+.tabs{display:flex;gap:6px;margin-bottom:18px}
+.tab{flex:1;padding:10px;border:0;background:var(--teal-soft);border-radius:10px;font-weight:600;cursor:pointer;color:var(--teal-dark)}
+.tab.active{background:var(--teal);color:#fff}
+.modal-box label{display:block;font-size:.88rem;font-weight:600;margin:12px 0 5px}
+.form-msg{min-height:20px;font-size:.9rem;margin:10px 0 4px}
+.form-msg.err{color:var(--danger)}
+.form-msg.ok{color:var(--ok)}
+
+/* toast + footer */
+.toast{position:fixed;bottom:26px;left:50%;transform:translateX(-50%);background:#173f3d;color:#fff;padding:12px 22px;border-radius:12px;z-index:90;box-shadow:0 8px 24px rgba(0,0,0,.25)}
+.toast.err{background:var(--danger)}
+.footer{text-align:center;padding:26px;color:var(--muted);font-size:.88rem;border-top:1px solid var(--line)}
+
+@media(max-width:720px){
+  .nav{flex-wrap:wrap;padding:10px 16px;gap:10px}
+  .nav nav{order:3;width:100%;flex:none;overflow-x:auto}
+  .section{padding:44px 5vw}
+  .confirm{flex-direction:column;align-items:stretch}
+}
+/* Cancel Confirmation Modal */
+#cancelModal {
+  display: none;
+  position: fixed;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.6);
+  z-index: 9999;
+  align-items: center;
+  justify-content: center;
+}
+
+#cancelModal .modal-content {
+  background: #fff;
+  padding: 30px;
+  border-radius: 14px;
+  width: 90%;
+  max-width: 400px;
+  text-align: center;
+  box-shadow: 0 10px 35px rgba(0,0,0,0.2);
+}
+
+#cancelModal h2 {
+  color: #315C49;
+  margin-bottom: 12px;
+}
+
+#cancelModal p {
+  color: #666;
+  margin-bottom: 24px;
+}
+
+#cancelModal .modal-actions {
+  display: flex;
+  gap: 12px;
+  justify-content: center;
+}
+
+#cancelModal button {
+  padding: 11px 18px;
+  border: none;
+  border-radius: 8px;
+  cursor: pointer;
+  font-weight: 600;
+}
+
+#keepBooking {
+  background: #eee;
+  color: #333;
+}
+
+#confirmCancel {
+  background: #315C49;
+  color: white;
+}
